@@ -1,0 +1,27 @@
+[
+  {
+    "id": 2,
+    "username": "guest_user",
+    "text": "you dumb nigga",
+    "timestamp": "2026-07-14T15:53:40",
+    "is_flagged": true,
+    "confidence": 98.2,
+    "trigger_words": [
+      "dumb",
+      "you",
+      "you dumb",
+      "nigga"
+    ],
+    "status": "under_review"
+  },
+  {
+    "id": 1,
+    "username": "guest_user",
+    "text": "hey how are you",
+    "timestamp": "2026-07-14T15:53:03",
+    "is_flagged": false,
+    "confidence": 71.3,
+    "trigger_words": [],
+    "status": "public"
+  }
+]
