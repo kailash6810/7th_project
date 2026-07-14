@@ -1,0 +1,121 @@
+{
+  "generated_at": "2026-07-14T15:14:14",
+  "dataset": {
+    "name": "Twitter/X Cyberbullying Dataset",
+    "description": "Tweets labeled across 6 categories (religion, age, gender, ethnicity, not_cyberbullying, other_cyberbullying)",
+    "text_unit": "tweets",
+    "total_samples": 47692,
+    "processed_samples": 46813,
+    "train_samples": 37450,
+    "test_samples": 9363,
+    "class_distribution": {
+      "religion": 7995,
+      "age": 7988,
+      "ethnicity": 7954,
+      "gender": 7872,
+      "not_cyberbullying": 7652,
+      "other_cyberbullying": 7352
+    },
+    "cyberbullying_percentage": 83.65411317369107
+  },
+  "model": {
+    "algorithm": "Logistic Regression (from-scratch NumPy implementation)",
+    "vocabulary_size": 5000
+  },
+  "performance": {
+    "accuracy": 80.93559756488305,
+    "precision": 96.5804066543438,
+    "recall": 80.04595940252777,
+    "f1_score": 87.5392670157068
+  },
+  "confusion_matrix": {
+    "true_negative": 1308,
+    "false_positive": 222,
+    "false_negative": 1563,
+    "true_positive": 6270
+  },
+  "top_cyberbullying_indicators": [
+    {
+      "word": "dumb",
+      "weight": 8.555047144092525
+    },
+    {
+      "word": "rape",
+      "weight": 8.357614236877929
+    },
+    {
+      "word": "nigger",
+      "weight": 7.9983639362980865
+    },
+    {
+      "word": "bullies",
+      "weight": 7.2030335344120715
+    },
+    {
+      "word": "feminazi",
+      "weight": 6.982350474482017
+    },
+    {
+      "word": "gay",
+      "weight": 6.842885528880965
+    },
+    {
+      "word": "muslims",
+      "weight": 6.646818487382635
+    },
+    {
+      "word": "bitch",
+      "weight": 6.439124712385901
+    },
+    {
+      "word": "idiot",
+      "weight": 6.055561706152496
+    },
+    {
+      "word": "muslim",
+      "weight": 5.929412241414713
+    }
+  ],
+  "top_safe_indicators": [
+    {
+      "word": "mkr",
+      "weight": -6.16276110612423
+    },
+    {
+      "word": "bullying",
+      "weight": -4.127112129086829
+    },
+    {
+      "word": "class",
+      "weight": -3.9396846231745117
+    },
+    {
+      "word": "daesh",
+      "weight": -3.3054771320655307
+    },
+    {
+      "word": "mosul",
+      "weight": -3.1898952754354784
+    },
+    {
+      "word": "college",
+      "weight": -2.5435176030665247
+    },
+    {
+      "word": "andre",
+      "weight": -2.3517756673258594
+    },
+    {
+      "word": "kat and",
+      "weight": -2.226015650790715
+    },
+    {
+      "word": "de",
+      "weight": -2.2006514402810744
+    },
+    {
+      "word": "que",
+      "weight": -2.1507068797178435
+    }
+  ]
+}
