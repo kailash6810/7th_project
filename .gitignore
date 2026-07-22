@@ -70,3 +70,16 @@ Thumbs.db
 
 # Temporary files
 *.tmp
+
+# Backend (Node.js)
+backend/node_modules/
+backend/.env
+
+# Frontend (React)
+frontend/node_modules/
+frontend/build/
+frontend/dist/
+
+# ML Service (Python)
+ml-service/__pycache__/
+ml-service/venv/
