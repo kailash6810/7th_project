@@ -6,17 +6,21 @@ function RegisterForm({ onAuth, onToggle }) {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     setLoading(true);
+    setSuccess(false);
 
     try {
-      const { token, email: userEmail } = await register(email, password);
-      localStorage.setItem('token', token);
-      localStorage.setItem('email', userEmail);
-      onAuth();
+      await register(email, password);
+      // Don't store token or call onAuth - just show success and switch to login
+      setSuccess(true);
+      setTimeout(() => {
+        onToggle(); // Switch to login form
+      }, 1500);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -25,48 +29,47 @@ function RegisterForm({ onAuth, onToggle }) {
   };
 
   return (
-    <div style={{ maxWidth: '400px', margin: '50px auto', padding: '20px', border: '1px solid #ccc', borderRadius: '8px' }}>
+    <div className="form-container">
       <h2>Register</h2>
       <form onSubmit={handleSubmit}>
-        <div style={{ marginBottom: '15px' }}>
-          <label style={{ display: 'block', marginBottom: '5px' }}>Email:</label>
+        <div className="form-group">
+          <label>Email:</label>
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            style={{ width: '100%', padding: '8px', fontSize: '14px' }}
           />
         </div>
-        <div style={{ marginBottom: '15px' }}>
-          <label style={{ display: 'block', marginBottom: '5px' }}>Password:</label>
+        <div className="form-group">
+          <label>Password:</label>
           <input
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
             minLength="6"
-            style={{ width: '100%', padding: '8px', fontSize: '14px' }}
           />
         </div>
-        {error && <div style={{ color: 'red', marginBottom: '10px' }}>{error}</div>}
+        {error && <div className="error-message">{error}</div>}
+        {success && <div className="success-message">✓ Account created! Please log in.</div>}
         <button
           type="submit"
           disabled={loading}
-          style={{ width: '100%', padding: '10px', fontSize: '16px', cursor: loading ? 'not-allowed' : 'pointer' }}
+          className="primary"
+          style={{ width: '100%' }}
         >
           {loading ? 'Registering...' : 'Register'}
         </button>
       </form>
-      <p style={{ marginTop: '15px', textAlign: 'center' }}>
-        Already have an account?{' '}
-        <button
-          onClick={onToggle}
-          style={{ background: 'none', border: 'none', color: 'blue', cursor: 'pointer', textDecoration: 'underline' }}
-        >
-          Login
-        </button>
-      </p>
+      <div className="form-toggle">
+        <p>
+          Already have an account?{' '}
+          <button onClick={onToggle}>
+            Login
+          </button>
+        </p>
+      </div>
     </div>
   );
 }

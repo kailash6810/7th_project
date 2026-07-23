@@ -25,47 +25,45 @@ function LoginForm({ onAuth, onToggle }) {
   };
 
   return (
-    <div style={{ maxWidth: '400px', margin: '50px auto', padding: '20px', border: '1px solid #ccc', borderRadius: '8px' }}>
+    <div className="form-container">
       <h2>Login</h2>
       <form onSubmit={handleSubmit}>
-        <div style={{ marginBottom: '15px' }}>
-          <label style={{ display: 'block', marginBottom: '5px' }}>Email:</label>
+        <div className="form-group">
+          <label>Email:</label>
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            style={{ width: '100%', padding: '8px', fontSize: '14px' }}
           />
         </div>
-        <div style={{ marginBottom: '15px' }}>
-          <label style={{ display: 'block', marginBottom: '5px' }}>Password:</label>
+        <div className="form-group">
+          <label>Password:</label>
           <input
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            style={{ width: '100%', padding: '8px', fontSize: '14px' }}
           />
         </div>
-        {error && <div style={{ color: 'red', marginBottom: '10px' }}>{error}</div>}
+        {error && <div className="error-message">{error}</div>}
         <button
           type="submit"
           disabled={loading}
-          style={{ width: '100%', padding: '10px', fontSize: '16px', cursor: loading ? 'not-allowed' : 'pointer' }}
+          className="primary"
+          style={{ width: '100%' }}
         >
           {loading ? 'Logging in...' : 'Login'}
         </button>
       </form>
-      <p style={{ marginTop: '15px', textAlign: 'center' }}>
-        Don't have an account?{' '}
-        <button
-          onClick={onToggle}
-          style={{ background: 'none', border: 'none', color: 'blue', cursor: 'pointer', textDecoration: 'underline' }}
-        >
-          Register
-        </button>
-      </p>
+      <div className="form-toggle">
+        <p>
+          Don't have an account?{' '}
+          <button onClick={onToggle}>
+            Register
+          </button>
+        </p>
+      </div>
     </div>
   );
 }

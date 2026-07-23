@@ -25,26 +25,25 @@ function PredictionForm({ onCreated }) {
   };
 
   return (
-    <div style={{ maxWidth: '600px', margin: '20px auto', padding: '20px', border: '1px solid #ccc', borderRadius: '8px' }}>
-      <h3>Check Text for Cyberbullying</h3>
+    <div className="prediction-form">
+      <h3>🔍 Check Text for Cyberbullying</h3>
       <form onSubmit={handleSubmit}>
-        <div style={{ marginBottom: '15px' }}>
+        <div className="form-group">
           <textarea
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Enter text to analyze..."
             required
             rows="4"
-            style={{ width: '100%', padding: '10px', fontSize: '14px', resize: 'vertical' }}
           />
         </div>
-        {error && <div style={{ color: 'red', marginBottom: '10px' }}>{error}</div>}
+        {error && <div className="error-message">{error}</div>}
         <button
           type="submit"
           disabled={loading}
-          style={{ padding: '10px 20px', fontSize: '16px', cursor: loading ? 'not-allowed' : 'pointer' }}
+          className="primary"
         >
-          {loading ? 'Analyzing...' : 'Analyze'}
+          {loading ? 'Analyzing...' : '🔍 Analyze Text'}
         </button>
       </form>
     </div>
